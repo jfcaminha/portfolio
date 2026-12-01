@@ -8,11 +8,18 @@ const contatos = [
 // Para adicionar um projeto, copie um bloco e troque as informações
 const projetos = [
   {
+    nome: "Cofre Seguro",
+    descricao: "Projeto 1 da cadeira de FP: um cofre controlado por um sistema em Python e comandado por um agente de IA.",
+    tecnologias: ["Python", "Agente de IA"],
+    icone: "i-python",
+    link: "projetos.html#cofre-seguro"
+  },
+  {
     nome: "Este portfólio",
     descricao: "Meu site pessoal, que funciona no computador e no celular.",
     tecnologias: ["HTML", "CSS", "JavaScript"],
     icone: "i-css",
-    link: ""
+    link: "https://github.com/jfcaminha/portfolio"
   }
 ];
 
@@ -45,9 +52,10 @@ function configurarLink(elemento, link) {
   }
 }
 
+// Os cartões e os contatos só existem no index.html
 const listaProjetos = document.getElementById("listaProjetos");
 
-projetos.forEach(function (projeto) {
+if (listaProjetos) projetos.forEach(function (projeto) {
   const cartao = criar("article", "cartao");
 
   const caixaIcone = criar("div", "icone");
@@ -72,7 +80,7 @@ projetos.forEach(function (projeto) {
 
 const listaContatos = document.getElementById("contatos");
 
-contatos.forEach(function (contato) {
+if (listaContatos) contatos.forEach(function (contato) {
   const item = criar("a", "contato-link");
   configurarLink(item, contato.link);
 
@@ -102,8 +110,11 @@ function aoRolar() {
   });
   if (maximo > 0 && rolagem >= maximo - 4) atual = "contato";
 
+  // Só mexe nos links que levam para uma parte desta mesma página
   linksMenu.forEach(function (link) {
-    link.classList.toggle("ativo", link.getAttribute("href") === "#" + atual);
+    const destino = link.getAttribute("href");
+    if (!destino.startsWith("#")) return;
+    link.classList.toggle("ativo", destino === "#" + atual);
   });
 }
 
@@ -142,7 +153,7 @@ if ("IntersectionObserver" in window) {
     });
   }, { threshold: 0.15 });
 
-  const itens = ".secao-titulo, .sobre-texto, .secao .cartao, .alem, .contato";
+  const itens = ".secao-titulo, .sobre-texto, .secao .cartao, .alem, .contato, .links-estudo li";
 
   document.querySelectorAll(itens).forEach(function (elemento) {
     elemento.classList.add("revelar");
