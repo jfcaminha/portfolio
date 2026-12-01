@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>João Felipe Caminha</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Ícones: ficam guardados aqui e são reaproveitados com <use> -->
+  <svg class="sprite" aria-hidden="true">
+    <defs>
+      <linearGradient id="grad" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="22" y2="22">
+        <stop offset="0" stop-color="#ff6a00"/>
+        <stop offset="1" stop-color="#ffffff" stop-opacity="0.3"/>
+      </linearGradient>
+    </defs>
+
+    <symbol id="i-js" viewBox="0 0 24 24">
+      <path d="M8 3H7a2 2 0 0 0-2 2v4a3 3 0 0 1-3 3 3 3 0 0 1 3 3v4a2 2 0 0 0 2 2h1M16 3h1a2 2 0 0 1 2 2v4a3 3 0 0 0 3 3 3 3 0 0 0-3 3v4a2 2 0 0 1-2 2h-1"/>
+    </symbol>
+    <symbol id="i-css" viewBox="0 0 24 24">
+      <rect x="3" y="3" width="18" height="18" rx="3"/>
+      <path d="M3 9h18M9 21V9"/>
+    </symbol>
+    <symbol id="i-python" viewBox="0 0 24 24">
+      <rect x="2" y="4" width="20" height="16" rx="3"/>
+      <path d="M6 9l4 3-4 3M13 15h5"/>
+    </symbol>
+    <symbol id="i-film" viewBox="0 0 24 24">
+      <rect x="3" y="3" width="18" height="18" rx="3"/>
+      <path d="M7 3v18M17 3v18M3 8h4M3 16h4M17 8h4M17 16h4M7 12h10"/>
+    </symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24">
+      <path d="M12 3l9 5-9 5-9-5zM3 12.5l9 5 9-5M3 17l9 5 9-5"/>
+    </symbol>
+    <symbol id="i-scissors" viewBox="0 0 24 24">
+      <circle cx="6" cy="6" r="3"/>
+      <circle cx="6" cy="18" r="3"/>
+      <path d="M8.2 8.2L20 20M8.2 15.8L20 4"/>
+    </symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24">
+      <rect x="3" y="3" width="18" height="18" rx="5"/>
+      <circle cx="12" cy="12" r="4"/>
+      <path d="M17.2 6.8h.01"/>
+    </symbol>
+    <symbol id="i-github" viewBox="0 0 24 24">
+      <circle cx="6" cy="5" r="2.5"/>
+      <circle cx="6" cy="19" r="2.5"/>
+      <circle cx="18" cy="7" r="2.5"/>
+      <path d="M6 7.5v9M18 9.5c0 4.5-6 3.5-11.5 7.5"/>
+    </symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24">
+      <rect x="3" y="8" width="18" height="12" rx="3"/>
+      <path d="M8 8V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/>
+    </symbol>
+  </svg>
+
+  <header class="topo" id="topo">
+    <a href="#inicio" class="logo">JF<span>.</span></a>
+
+    <button class="menu-botao" id="menuBotao" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+      <span></span><span></span>
+    </button>
+
+    <nav class="menu" id="menu">
+      <a href="#sobre">Sobre</a>
+      <a href="#habilidades">Habilidades</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#contato" class="menu-destaque">Contato</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- INÍCIO -->
+    <section class="hero" id="inicio">
+      <div class="hero-texto">
+        <p class="etiqueta">Ciência da Computação na CESAR School</p>
+        <h1>João Felipe <span class="laranja">Caminha</span></h1>
+        <p class="hero-descricao">
+          Estou no começo do curso. Estudo programação e também edito vídeos.
+        </p>
+        <div class="botoes">
+          <a href="#projetos" class="botao botao-cheio">Ver projetos</a>
+          <a href="#habilidades" class="botao botao-borda">O que eu estudo</a>
+        </div>
+      </div>
+
+      <!-- Janela inspirada em um editor de código -->
+      <div class="editor" aria-hidden="true">
+        <div class="editor-barra">
+          <i></i><i></i><i></i>
+          <span>portfolio.js</span>
+        </div>
+<pre class="codigo"><code><span class="c-chave">const</span> dev = {
+  nome: <span class="c-texto">"João Felipe"</span>,
+  curso: <span class="c-texto">"Ciência da Computação"</span>,
+  base: [<span class="c-texto">"JavaScript"</span>, <span class="c-texto">"CSS"</span>, <span class="c-texto">"Python"</span>],
+  edicao: <span class="c-texto">"Editor de vídeo"</span>
+};</code></pre>
+      </div>
+    </section>
+
+    <!-- SOBRE -->
+    <section class="secao" id="sobre">
+      <header class="secao-titulo">
+        <h2>Sobre mim</h2>
+      </header>
+
+      <div class="sobre-texto">
+        <p>
+          Sou o João Felipe. Entrei há pouco tempo em Ciência da Computação e já vi
+          a base de JavaScript, CSS e Python.
+        </p>
+        <p>
+          Também sou editor de vídeo e trabalho com Premiere Pro, After Effects e CapCut.
+        </p>
+      </div>
+    </section>
+
+    <!-- HABILIDADES -->
+    <section class="secao" id="habilidades">
+      <header class="secao-titulo">
+        <h2>O que eu estudo</h2>
+      </header>
+
+      <div class="grade">
+        <article class="cartao">
+          <div class="icone"><svg stroke="url(#grad)"><use href="#i-js"/></svg></div>
+          <h4>JavaScript</h4>
+          <p>É o que monta o menu e os links desta página.</p>
+        </article>
+        <article class="cartao">
+          <div class="icone"><svg stroke="url(#grad)"><use href="#i-css"/></svg></div>
+          <h4>CSS</h4>
+          <p>Cores, layout e a versão para celular.</p>
+        </article>
+        <article class="cartao">
+          <div class="icone"><svg stroke="url(#grad)"><use href="#i-python"/></svg></div>
+          <h4>Python</h4>
+          <p>Já vi a base de lógica e programação.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- PROJETOS -->
+    <section class="secao" id="projetos">
+      <header class="secao-titulo">
+        <h2>Projetos</h2>
+      </header>
+
+      <!-- Os cartões são criados pelo script.js -->
+      <div class="lista-projetos" id="listaProjetos"></div>
+    </section>
+
+    <!-- ALÉM DO CÓDIGO -->
+    <section class="secao" id="alem">
+      <header class="secao-titulo">
+        <h2>Edição de vídeo</h2>
+      </header>
+
+      <div class="grade canais">
+        <article class="cartao">
+          <div class="icone"><svg stroke="url(#grad)" aria-hidden="true"><use href="#i-film"/></svg></div>
+          <h4>Andre PH Calistenia</h4>
+          <p><strong>250 mil</strong> inscritos</p>
+        </article>
+        <article class="cartao">
+          <div class="icone"><svg stroke="url(#grad)" aria-hidden="true"><use href="#i-film"/></svg></div>
+          <h4>Andre Phelipe</h4>
+          <p><strong>30 mil</strong> inscritos</p>
+        </article>
+      </div>
+
+      <div class="alem">
+        <p>Programas que uso</p>
+        <ul>
+          <li><svg stroke="url(#grad)" aria-hidden="true"><use href="#i-film"/></svg> Premiere Pro</li>
+          <li><svg stroke="url(#grad)" aria-hidden="true"><use href="#i-layers"/></svg> After Effects</li>
+          <li><svg stroke="url(#grad)" aria-hidden="true"><use href="#i-scissors"/></svg> CapCut</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section class="secao" id="contato">
+      <div class="contato">
+        <h2>Vamos bater um <span class="laranja">papo?</span></h2>
+        <!-- Os links são criados pelo script.js -->
+        <div class="contatos" id="contatos"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>© <span id="ano">2026</span> João Felipe Caminha</p>
+    <a href="#inicio">Voltar ao topo</a>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
