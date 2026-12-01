@@ -532,41 +532,6 @@ a.contato-link:hover { border-color: var(--laranja); }
 .projeto-destaque h3 { font-size: 1.5rem; }
 .projeto-destaque p + p { margin-top: 8px; }
 
-/* Lista de links de estudo */
-.links-estudo { display: grid; gap: 12px; list-style: none; }
-
-.links-estudo a {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  border: 1px solid var(--borda);
-  border-radius: 14px;
-  padding: 16px 20px;
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.012));
-  transition: border-color 0.2s;
-}
-
-.links-estudo a:hover { border-color: var(--laranja); }
-
-.links-estudo svg {
-  flex-shrink: 0;
-  width: 24px;
-  height: 24px;
-  fill: none;
-  stroke-width: 1.7;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.links-estudo span { color: var(--cinza); font-size: 0.92rem; }
-
-.links-estudo strong {
-  display: block;
-  color: var(--branco);
-  font-family: var(--fonte-titulo);
-  font-size: 1.05rem;
-}
-
 /* Aparecer ao rolar a página (as classes são colocadas pelo script.js) */
 .revelar {
   opacity: 0;

@@ -153,7 +153,7 @@ if ("IntersectionObserver" in window) {
     });
   }, { threshold: 0.15 });
 
-  const itens = ".secao-titulo, .sobre-texto, .secao .cartao, .alem, .contato, .links-estudo li";
+  const itens = ".secao-titulo, .sobre-texto, .secao .cartao, .alem, .contato";
 
   document.querySelectorAll(itens).forEach(function (elemento) {
     elemento.classList.add("revelar");
