@@ -344,45 +344,6 @@ a.selo:hover { background: var(--laranja); color: var(--preto); }
   stroke-linejoin: round;
 }
 
-/* Contato */
-.contato {
-  text-align: center;
-  border: 1px solid var(--borda);
-  background: var(--preto-claro);
-  border-radius: 28px;
-  padding: 72px 24px;
-}
-
-.contatos {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 14px;
-  margin-top: 40px;
-}
-
-.contato-link {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  border: 1px solid var(--borda);
-  background: rgba(8, 8, 8, 0.6);
-  border-radius: 99px;
-  padding: 12px 24px 12px 16px;
-  transition: border-color 0.2s;
-}
-
-a.contato-link:hover { border-color: var(--laranja); }
-
-.contato-link svg {
-  width: 24px;
-  height: 24px;
-  fill: none;
-  stroke-width: 1.7;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
 /* Rodapé */
 .rodape {
   max-width: 1168px;
@@ -456,7 +417,7 @@ a.contato-link:hover { border-color: var(--laranja); }
 }
 
 /* Layout minimalista: título pequeno à esquerda, conteúdo à direita */
-.secao:not(#contato) {
+.secao {
   display: grid;
   grid-template-columns: 200px minmax(0, 1fr);
   column-gap: 40px;
@@ -465,15 +426,15 @@ a.contato-link:hover { border-color: var(--laranja); }
 }
 
 /* Linha fina separando cada seção */
-.secao:not(#contato)::before {
+.secao::before {
   content: "";
   grid-column: 1 / -1;
   border-top: 1px solid var(--borda);
   margin-bottom: 32px;
 }
 
-.secao:not(#contato) > * { grid-column: 2; }
-.secao:not(#contato) > .secao-titulo { grid-column: 1; margin-bottom: 0; }
+.secao > * { grid-column: 2; }
+.secao > .secao-titulo { grid-column: 1; margin-bottom: 0; }
 
 .secao-titulo h2 {
   font-size: 0.85rem;
@@ -496,19 +457,14 @@ a.contato-link:hover { border-color: var(--laranja); }
 .canais strong { font-size: 2rem; }
 .alem { padding: 18px 0; }
 
-#contato { padding-top: 72px; }
-.contato { padding: 48px 24px; border-radius: 14px; }
-.contato h2 { font-size: clamp(1.6rem, 3.4vw, 2.2rem); }
-.contatos { margin-top: 28px; }
 
 .rodape { margin-top: 64px; }
 
 @media (max-width: 760px) {
-  .secao:not(#contato) { grid-template-columns: minmax(0, 1fr); padding-top: 48px; }
-  .secao:not(#contato)::before { margin-bottom: 20px; }
-  .secao:not(#contato) > * { grid-column: 1; }
-  .secao:not(#contato) > .secao-titulo { margin-bottom: 16px; }
-  #contato { padding-top: 48px; }
+  .secao { grid-template-columns: minmax(0, 1fr); padding-top: 48px; }
+  .secao::before { margin-bottom: 20px; }
+  .secao > * { grid-column: 1; }
+  .secao > .secao-titulo { margin-bottom: 16px; }
 }
 
 /* Títulos dos cartões (h3 nas páginas novas) */
@@ -531,6 +487,95 @@ a.contato-link:hover { border-color: var(--laranja); }
 .projeto-destaque { border-color: rgba(255, 106, 0, 0.35); }
 .projeto-destaque h3 { font-size: 1.5rem; }
 .projeto-destaque p + p { margin-top: 8px; }
+
+/* Contato: lista de links */
+.lista-contatos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  list-style: none;
+}
+
+.lista-contatos a {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  height: 100%;
+  border: 1px solid var(--borda);
+  border-radius: 14px;
+  padding: 18px 20px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.012));
+  transition: border-color 0.2s;
+}
+
+.lista-contatos a:hover { border-color: var(--laranja); }
+
+.lista-contatos svg {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  margin-top: 2px;
+  fill: none;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.lista-contatos span { overflow-wrap: anywhere; }
+
+.lista-contatos strong {
+  display: block;
+  font-family: var(--fonte-titulo);
+  font-size: 1.1rem;
+}
+
+.lista-contatos small {
+  display: block;
+  margin-top: 4px;
+  color: var(--cinza);
+  font-size: 0.82rem;
+}
+
+/* Contato: formulário de e-mail */
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 560px;
+}
+
+.formulario label { font-size: 0.9rem; color: var(--cinza); margin-top: 8px; }
+
+.formulario input,
+.formulario textarea {
+  font: inherit;
+  color: var(--branco);
+  background: var(--preto-claro);
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  padding: 12px 14px;
+  resize: vertical;
+}
+
+.formulario input:focus,
+.formulario textarea:focus {
+  outline: none;
+  border-color: var(--laranja);
+}
+
+.formulario button {
+  align-self: flex-start;
+  margin-top: 16px;
+  border: 0;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.aviso { font-size: 0.82rem; color: var(--cinza); }
+
+@media (max-width: 640px) {
+  .lista-contatos { grid-template-columns: minmax(0, 1fr); }
+}
 
 /* Aparecer ao rolar a página (as classes são colocadas pelo script.js) */
 .revelar {

@@ -1,10 +1,3 @@
-// Links de contato
-const contatos = [
-  { nome: "GitHub",    icone: "i-github",    link: "https://github.com/jfcaminha" },
-  { nome: "LinkedIn",  icone: "i-linkedin",  link: "https://www.linkedin.com/in/joão-felipe-caminha-soares-76a1a3427" },
-  { nome: "Instagram", icone: "i-instagram", link: "https://www.instagram.com/jfcaminhaa" }
-];
-
 // Para adicionar um projeto, copie um bloco e troque as informações
 const projetos = [
   {
@@ -52,7 +45,7 @@ function configurarLink(elemento, link) {
   }
 }
 
-// Os cartões e os contatos só existem no index.html
+// Os cartões de projeto só existem no index.html
 const listaProjetos = document.getElementById("listaProjetos");
 
 if (listaProjetos) projetos.forEach(function (projeto) {
@@ -78,17 +71,6 @@ if (listaProjetos) projetos.forEach(function (projeto) {
   listaProjetos.appendChild(cartao);
 });
 
-const listaContatos = document.getElementById("contatos");
-
-if (listaContatos) contatos.forEach(function (contato) {
-  const item = criar("a", "contato-link");
-  configurarLink(item, contato.link);
-
-  item.append(criarIcone(contato.icone), criar("span", "", contato.nome));
-
-  listaContatos.appendChild(item);
-});
-
 // Menu e link ativo
 
 const topo = document.getElementById("topo");
@@ -99,7 +81,6 @@ const secoes = document.querySelectorAll("main section[id]");
 
 function aoRolar() {
   const rolagem = window.scrollY;
-  const maximo = document.documentElement.scrollHeight - window.innerHeight;
 
   topo.classList.toggle("rolou", rolagem > 30);
 
@@ -108,7 +89,6 @@ function aoRolar() {
   secoes.forEach(function (secao) {
     if (secao.getBoundingClientRect().top < window.innerHeight * 0.4) atual = secao.id;
   });
-  if (maximo > 0 && rolagem >= maximo - 4) atual = "contato";
 
   // Só mexe nos links que levam para uma parte desta mesma página
   linksMenu.forEach(function (link) {
@@ -153,10 +133,28 @@ if ("IntersectionObserver" in window) {
     });
   }, { threshold: 0.15 });
 
-  const itens = ".secao-titulo, .sobre-texto, .secao .cartao, .alem, .contato";
+  const itens = ".secao-titulo, .sobre-texto, .secao .cartao, .alem, .lista-contatos li, .formulario";
 
   document.querySelectorAll(itens).forEach(function (elemento) {
     elemento.classList.add("revelar");
     observador.observe(elemento);
   });
 }
+
+// Formulário de e-mail (só existe no contato.html)
+// Monta um link "mailto:" com o assunto e a mensagem e abre o programa de e-mail
+const formEmail = document.getElementById("formEmail");
+
+if (formEmail) formEmail.addEventListener("submit", function (evento) {
+  evento.preventDefault();
+
+  const nome = document.getElementById("nome").value.trim();
+  const assunto = document.getElementById("assunto").value.trim();
+  const texto = document.getElementById("texto").value.trim();
+
+  const corpo = texto + "\n\n" + nome;
+
+  window.location.href = "mailto:jfcs@cesar.school"
+    + "?subject=" + encodeURIComponent(assunto)
+    + "&body=" + encodeURIComponent(corpo);
+});
