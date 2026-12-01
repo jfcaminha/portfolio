@@ -59,7 +59,7 @@ if (listaProjetos) projetos.forEach(function (projeto) {
     tecnologias.appendChild(criar("li", "", nome));
   });
 
-  cartao.append(caixaIcone, criar("h4", "", projeto.nome), criar("p", "", projeto.descricao), tecnologias);
+  cartao.append(caixaIcone, criar("h3", "", projeto.nome), criar("p", "", projeto.descricao), tecnologias);
 
   // O botão só aparece quando o projeto tem link
   if (projeto.link) {
