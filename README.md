@@ -44,5 +44,5 @@ Baixe o repositório e abra o arquivo `index.html` no navegador.
 ## Contato
 
 - E-mail: jfcs@cesar.school
-- LinkedIn: https://www.linkedin.com/in/joão-felipe-caminha-soares-76a1a3427
+- LinkedIn: https://www.linkedin.com/in/jfcaminha/
 - GitHub: https://github.com/jfcaminha
